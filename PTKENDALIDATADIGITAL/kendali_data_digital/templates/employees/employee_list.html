@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-1">Daftar Karyawan</h2>
+        <p class="text-muted mb-0">Direktori lengkap seluruh pegawai perusahaan.</p>
+    </div>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-light bg-white border shadow-sm rounded-pill px-4">
+        <i class="bi bi-arrow-left me-2"></i>Kembali
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-5 rounded-4 overflow-hidden">
+    <div class="card-body p-4 bg-white">
+        <form method="get" class="row g-3 align-items-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 ps-3 rounded-start-pill"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control bg-light border-0 py-3 rounded-end-pill" placeholder="Cari nama, ID, atau jabatan..." value="{{ request.GET.search }}">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 ps-3 rounded-start-pill"><i class="bi bi-funnel text-muted"></i></span>
+                    <select name="department" class="form-select bg-light border-0 py-3 rounded-end-pill" style="cursor: pointer;">
+                        <option value="">Semua Departemen</option>
+                        {% for dept in departments %}
+                        <option value="{{ dept }}" {% if request.GET.department == dept %}selected{% endif %}>{{ dept }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm">
+                    Terapkan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for emp in employees %}
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card h-100 border-0 shadow-sm hover-card rounded-4 position-relative overflow-hidden group-action">
+            <div class="position-absolute top-0 start-0 w-100 h-25 bg-primary bg-opacity-10"></div>
+            
+            <div class="card-body text-center pt-5 pb-4 px-4 position-relative">
+                <div class="mb-3 d-inline-block position-relative">
+                    {% if emp.photo %}
+                        <img src="{{ emp.photo.url }}" class="rounded-circle border border-4 border-white shadow-sm" style="width: 100px; height: 100px; object-fit: cover;">
+                    {% else %}
+                        <div class="rounded-circle border border-4 border-white shadow-sm bg-white d-flex align-items-center justify-content-center text-primary fw-bold display-5" style="width: 100px; height: 100px;">
+                            {{ emp.user.username|first|upper }}
+                        </div>
+                    {% endif %}
+                    <span class="position-absolute bottom-0 end-0 p-2 border border-2 border-white rounded-circle {% if emp.is_active %}bg-success{% else %}bg-danger{% endif %}"></span>
+                </div>
+
+                <h5 class="fw-bold text-dark mb-1 text-truncate">{{ emp.full_name }}</h5>
+                <p class="text-muted small mb-2 text-uppercase fw-semibold ls-1">{{ emp.position }}</p>
+                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 mb-3">{{ emp.employee_id }}</span>
+
+                <hr class="border-light my-3">
+
+                <div class="row g-2 text-start small">
+                    <div class="col-6">
+                        <label class="text-muted d-block" style="font-size: 0.75rem;">Departemen</label>
+                        <span class="fw-semibold text-dark"><i class="bi bi-building me-1 text-secondary"></i> {{ emp.department }}</span>
+                    </div>
+                    <div class="col-6">
+                        <label class="text-muted d-block" style="font-size: 0.75rem;">Bergabung</label>
+                        <span class="fw-semibold text-dark"><i class="bi bi-calendar-event me-1 text-secondary"></i> {{ emp.join_date|date:"M Y" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-white border-0 p-3 pt-0">
+                <a href="{% url 'employee_detail' emp.id %}" class="btn btn-outline-primary w-100 rounded-pill fw-bold btn-sm py-2 group-hover-btn">
+                    Lihat Profil Lengkap
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="text-center py-5">
+            <div class="mb-3 text-muted opacity-25">
+                <i class="bi bi-people display-1"></i>
+            </div>
+            <h4 class="fw-bold text-muted">Tidak ada data karyawan</h4>
+            <p class="text-muted">Coba ubah kata kunci pencarian atau filter departemen.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .ls-1 { letter-spacing: 1px; }
+    .group-hover-btn { transition: all 0.3s ease; }
+    .card:hover .group-hover-btn {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+</style>
+{% endblock %}

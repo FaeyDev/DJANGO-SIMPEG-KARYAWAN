@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Detail Karyawan - {{ employee.full_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center" data-aos="fade-up">
+    <div class="col-lg-10">
+        <div class="card shadow-lg border-0 overflow-hidden">
+            <div class="card-header bg-white p-4 border-bottom">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 fw-bold text-primary">
+                        <i class="bi bi-person-vcard me-2"></i> Detail Karyawan
+                    </h4>
+                    <a href="{% url 'employee_list' %}" class="btn btn-outline-secondary rounded-pill">
+                        <i class="bi bi-arrow-left me-1"></i> Kembali
+                    </a>
+                </div>
+            </div>
+            
+            <div class="card-body p-5">
+                <div class="row">
+                    <div class="col-md-4 text-center border-end mb-4 mb-md-0">
+                        <div class="mb-4">
+                            {% if employee.photo %}
+                                <img src="{{ employee.photo.url }}" 
+                                     class="img-fluid rounded-circle shadow border border-4 border-light" 
+                                     style="width: 200px; height: 200px; object-fit: cover;"
+                                     alt="{{ employee.full_name }}">
+                            {% else %}
+                                <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle shadow-sm" style="width: 200px; height: 200px;">
+                                    <i class="bi bi-person text-secondary" style="font-size: 8rem;"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <h3 class="fw-bold text-dark mb-1">{{ employee.full_name }}</h3>
+                        <p class="text-muted mb-2">{{ employee.position }}</p>
+                        
+                        <span class="badge {% if employee.is_active %}bg-success{% else %}bg-danger{% endif %} px-3 py-2 rounded-pill">
+                            {% if employee.is_active %}Aktif{% else %}Non-Aktif{% endif %}
+                        </span>
+                        
+                        <div class="mt-4">
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary rounded-pill">
+                                    <i class="bi bi-pencil-square me-2"></i> Edit Profil
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8 ps-md-5">
+                        <h5 class="fw-bold text-secondary text-uppercase mb-4 ls-1">Informasi Pribadi</h5>
+                        
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">ID Karyawan</div>
+                            <div class="col-sm-8 fw-bold text-primary">{{ employee.employee_id }}</div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Username</div>
+                            <div class="col-sm-8">{{ employee.user.username }}</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Email</div>
+                            <div class="col-sm-8">{{ employee.user.email|default:"-" }}</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Nomor Telepon</div>
+                            <div class="col-sm-8">{{ employee.phone }}</div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-sm-4 text-muted fw-semibold">Alamat</div>
+                            <div class="col-sm-8">{{ employee.address }}</div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="fw-bold text-secondary text-uppercase mb-4 ls-1">Informasi Pekerjaan</h5>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Departemen</div>
+                            <div class="col-sm-8">
+                                <span class="badge bg-info text-dark">{{ employee.department }}</span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Tanggal Bergabung</div>
+                            <div class="col-sm-8">{{ employee.join_date|date:"d F Y" }}</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-4 text-muted fw-semibold">Gaji Pokok</div>
+                            <div class="col-sm-8 fw-bold text-success">Rp {{ employee.salary|floatformat:0 }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-light p-3 text-center">
+                <small class="text-muted">Data terakhir diperbarui: {{ employee.updated_at|date:"d M Y H:i" }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

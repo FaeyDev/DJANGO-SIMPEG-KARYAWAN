@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="position-relative overflow-hidden p-5 text-center bg-dark rounded-5 shadow-lg mx-3 mb-5" style="background-image: linear-gradient(135deg, rgba(16, 24, 50, 0.9) 0%, rgba(67, 97, 238, 0.8) 100%), url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=2850&q=80'); background-size: cover; background-position: center;">
+    <div class="col-lg-8 mx-auto my-5 py-5">
+        <span class="badge bg-white bg-opacity-25 border border-light rounded-pill px-3 py-2 mb-3 text-white fw-light tracking-wide text-uppercase">Enterprise HR System</span>
+        <h1 class="display-3 fw-bold text-white mb-4">Transformasi Digital Manajemen SDM</h1>
+        <p class="lead text-white-50 mb-5 fs-5 px-5">Platform terintegrasi untuk absensi, payroll, dan manajemen data karyawan. Tingkatkan efisiensi operasional perusahaan Anda sekarang.</p>
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-lg rounded-pill">
+                Masuk ke Portal <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="#about" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold rounded-pill">Pelajari Fitur</a>
+        </div>
+    </div>
+</section>
+
+<div class="container mb-5 mt-n5 position-relative" style="z-index: 2; margin-top: -80px;">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg py-4 hover-card">
+                <div class="card-body">
+                    <div class="mb-3 text-primary bg-primary bg-opacity-10 d-inline-block p-3 rounded-circle"><i class="bi bi-shield-check fs-2"></i></div>
+                    <h4 class="fw-bold text-dark mt-2">Keamanan Data</h4>
+                    <p class="text-muted mb-0">Enkripsi tingkat tinggi untuk melindungi data sensitif karyawan.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg py-4 hover-card">
+                <div class="card-body">
+                    <div class="mb-3 text-primary bg-primary bg-opacity-10 d-inline-block p-3 rounded-circle"><i class="bi bi-lightning-charge fs-2"></i></div>
+                    <h4 class="fw-bold text-dark mt-2">Real-Time Sync</h4>
+                    <p class="text-muted mb-0">Monitoring kehadiran karyawan detik ini juga secara akurat.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg py-4 hover-card">
+                <div class="card-body">
+                    <div class="mb-3 text-primary bg-primary bg-opacity-10 d-inline-block p-3 rounded-circle"><i class="bi bi-graph-up-arrow fs-2"></i></div>
+                    <h4 class="fw-bold text-dark mt-2">Analytics</h4>
+                    <p class="text-muted mb-0">Laporan performa otomatis dengan visualisasi data interaktif.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

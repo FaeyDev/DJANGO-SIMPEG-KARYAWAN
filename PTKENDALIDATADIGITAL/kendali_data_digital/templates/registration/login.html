@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Login - PT Kendali Data Digital{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-lg overflow-hidden rounded-5">
+            <div class="row g-0">
+                <div class="col-md-6 d-none d-md-block position-relative bg-primary">
+                    <div class="position-absolute w-100 h-100" style="background: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover; opacity: 0.4;"></div>
+                    <div class="position-relative p-5 text-white h-100 d-flex flex-column justify-content-center">
+                        <h2 class="display-6 fw-bold mb-3">Selamat Datang</h2>
+                        <p class="lead mb-4">Sistem Manajemen Kepegawaian Terintegrasi PT Kendali Data Digital.</p>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="d-flex align-items-center"><i class="bi bi-check-circle-fill me-2"></i> Absensi Real-time</div>
+                            <div class="d-flex align-items-center"><i class="bi bi-check-circle-fill me-2"></i> Manajemen Gaji</div>
+                            <div class="d-flex align-items-center"><i class="bi bi-check-circle-fill me-2"></i> Pengajuan Cuti</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 bg-white">
+                    <div class="p-5">
+                        <div class="text-center mb-5">
+                            <div class="avatar-lg mx-auto bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                                <i class="bi bi-shield-lock-fill fs-2"></i>
+                            </div>
+                            <h3 class="fw-bold">Login Portal</h3>
+                            <p class="text-muted">Silakan masuk dengan akun Anda</p>
+                        </div>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="form-floating mb-3">
+                                <input type="text" name="username" class="form-control bg-light border-0" id="username" placeholder="Username" required>
+                                <label for="username">Username</label>
+                            </div>
+                            <div class="form-floating mb-4">
+                                <input type="password" name="password" class="form-control bg-light border-0" id="password" placeholder="Password" required>
+                                <label for="password">Password</label>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                                    Masuk Sekarang <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div class="text-center mt-4">
+                            <small class="text-muted">Lupa password? Hubungi <a href="#" class="text-decoration-none fw-bold">Admin HR</a></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
